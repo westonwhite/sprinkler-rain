@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Home irrigation pump status and rainfall monitoring for North Pinellas County, FL.">
+  <title>Sprinkler &amp; Rain Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Section A: Header -->
+    <header class="site-header" role="banner">
+      <div class="header-main">
+        <h1 class="site-title">Sprinkler &amp; Rain Dashboard</h1>
+        <p class="site-subtitle">North Pinellas County, FL</p>
+      </div>
+      <div class="header-meta">
+        <div id="last-updated" class="last-updated" aria-live="polite">Loading current data…</div>
+        <span id="stale-badge" class="badge badge-stale" hidden>Stale data (&gt;36h old)</span>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Section B: Current Conditions -->
+      <section class="dashboard-section" aria-labelledby="heading-current">
+        <div class="section-title-wrap">
+          <h2 id="heading-current" class="section-title">Current Conditions</h2>
+        </div>
+        <div id="current-error" class="status-banner banner-error" role="alert" hidden></div>
+        <div id="current-grid" class="cards-grid">
+          <article class="metric-card">
+            <span class="card-label">AcuRite Rain Today</span>
+            <div class="card-value-wrap">
+              <span id="cur-rain" class="card-value">—</span>
+              <span class="card-unit">in</span>
+            </div>
+            <span class="card-subtext">Skip sensor at house</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="card-label">Temperature</span>
+            <div class="card-value-wrap">
+              <span id="cur-temp" class="card-value">—</span>
+              <span class="card-unit">°F</span>
+            </div>
+            <span class="card-subtext">Local sensor</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="card-label">Humidity</span>
+            <div class="card-value-wrap">
+              <span id="cur-humidity" class="card-value">—</span>
+              <span class="card-unit">%</span>
+            </div>
+            <span class="card-subtext">Relative humidity</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="card-label">Wind</span>
+            <div class="card-value-wrap">
+              <span id="cur-wind" class="card-value">—</span>
+              <span class="card-unit">mph</span>
+            </div>
+            <span class="card-subtext">Surface velocity</span>
+          </article>
+
+          <article class="metric-card">
+            <span class="card-label">Pressure</span>
+            <div class="card-value-wrap">
+              <span id="cur-pressure" class="card-value">—</span>
+              <span class="card-unit">inHg</span>
+            </div>
+            <span class="card-subtext">Barometric</span>
+          </article>
+
+          <article class="metric-card status-card">
+            <span class="card-label">Skip Status</span>
+            <div class="status-badge-container">
+              <span id="cur-skip-badge" class="status-pill status-pill-neutral">Loading…</span>
+            </div>
+            <p id="cur-skip-reason" class="status-reason">—</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section C: Rain Comparison Chart -->
+      <section class="dashboard-section" aria-labelledby="heading-chart">
+        <div class="section-header-flex">
+          <div>
+            <h2 id="heading-chart" class="section-title">Rain Comparison</h2>
+            <p class="section-subtitle">AcuRite vs. Nearby personal weather station (&lt;1 mi) vs. KPIE airport</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Chart time window">
+            <button type="button" class="segment-btn" aria-pressed="false" data-days="7">7d</button>
+            <button type="button" class="segment-btn active" aria-pressed="true" data-days="14">14d</button>
+            <button type="button" class="segment-btn" aria-pressed="false" data-days="30">30d</button>
+          </div>
+        </div>
+
+        <div id="chart-card" class="chart-container-card">
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch swatch-acurite" aria-hidden="true"></span> AcuRite</span>
+            <span class="legend-item"><span class="legend-swatch swatch-nearby" aria-hidden="true"></span> Nearby personal weather station (&lt;1 mi)</span>
+            <span class="legend-item"><span class="legend-swatch swatch-kpie" aria-hidden="true"></span> KPIE airport</span>
+            <span class="legend-item legend-item-muted">Gaps = no data</span>
+          </div>
+          <div id="chart-viewport" class="chart-viewport">
+            <!-- Inline SVG generated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section D: Day-by-day Log -->
+      <section class="dashboard-section" aria-labelledby="heading-table">
+        <div class="section-header-flex">
+          <div>
+            <h2 id="heading-table" class="section-title">Day-by-Day Log</h2>
+            <p class="section-subtitle">Historical records and sprinkler run decisions</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Table record limit">
+            <button type="button" class="table-filter-btn active" aria-pressed="true" data-limit="all">All</button>
+            <button type="button" class="table-filter-btn" aria-pressed="false" data-limit="30">30d</button>
+            <button type="button" class="table-filter-btn" aria-pressed="false" data-limit="14">14d</button>
+            <button type="button" class="table-filter-btn" aria-pressed="false" data-limit="7">7d</button>
+          </div>
+        </div>
+
+        <div id="daily-error" class="status-banner banner-error" role="alert" hidden></div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="daily-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-date">Date</th>
+                <th scope="col" class="col-num">AcuRite Rain</th>
+                <th scope="col" class="col-num">Nearby personal weather station (&lt;1 mi)</th>
+                <th scope="col" class="col-airport">KPIE / KCLW / KTPA airports</th>
+                <th scope="col" class="col-pump">Pump Ran</th>
+                <th scope="col" class="col-num">Minutes</th>
+                <th scope="col" class="col-skip">Skipped &amp; Reason</th>
+              </tr>
+            </thead>
+            <tbody id="daily-tbody">
+              <tr>
+                <td colspan="7" class="table-placeholder">Loading daily logs…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section E: How Skips Work -->
+      <section class="dashboard-section" aria-labelledby="heading-explainer">
+        <div class="info-card">
+          <h2 id="heading-explainer" class="info-card-title">How skips work</h2>
+          <p class="info-card-body">
+            Only the AcuRite gauge at the house decides skips. If it records more than 0.10 in in a day, scheduled sprinkler/pump runs are skipped until the next day. The nearby personal weather station (&lt;1 mi) and the KPIE / KCLW / KTPA airports are shown for comparison only and never trigger a skip. Missing readings are shown as &mdash; and never estimated.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Section F: Footer -->
+    <footer class="site-footer">
+      <p class="footer-primary">
+        Data: AcuRite gauge via Home Assistant, a nearby personal weather station (&lt;1 mi), and KPIE / KCLW / KTPA airports via the Iowa Environmental Mesonet. Auto-refreshed daily.
+      </p>
+      <p class="footer-secondary">Generated by Google Gemini (gemini-3.8-flash), reviewed by gemini-4-neon</p>
+    </footer>
+  </div>
+</body>
+</html>

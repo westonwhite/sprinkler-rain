@@ -1,0 +1,4 @@
+config.json
+ha_state.json
+*.env
+.DS_Store
