@@ -9,7 +9,7 @@
   "pump_ran": false,
   "pump_minutes": 0,
   "skipped": false,
-  "skip_reason": "AcuRite 0.00 in so far, at or under the 0.10 in limit",
+  "skip_reason": "AcuRite 0.00 in, at or under the 0.10 in limit",
   "notes": "Day in progress (as of 10:24 AM ET). No pump run yet today; reason not recorded."
  },
  {
@@ -18,7 +18,7 @@
   "nearby_station_rain_in": 0.0,
   "kpie_in": 0.57,
   "kclw_in": 0.19,
-  "ktpa_in": 0.5,
+  "ktpa_in": 0.49,
   "pump_ran": false,
   "pump_minutes": 0,
   "skipped": false,
