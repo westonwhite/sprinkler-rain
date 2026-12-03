@@ -6,8 +6,8 @@
   "kpie_in": 0.0,
   "kclw_in": null,
   "ktpa_in": 0.0,
-  "pump_ran": false,
-  "pump_minutes": 0,
+  "pump_ran": true,
+  "pump_minutes": 60,
   "skipped": false,
   "skip_reason": "AcuRite 0.00 in, at or under the 0.10 in limit",
   "notes": "Day in progress (as of 10:24 AM ET). No pump run yet today; reason not recorded."
