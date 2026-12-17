@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-15T21:00:14-05:00",
+ "updated_at": "2026-12-16T21:00:18-05:00",
  "acurite_rain_today_in": 0.0,
  "temp_f": null,
  "humidity_pct": null,
  "wind_mph": null,
  "pressure_inhg": null,
- "skip_active": true,
- "skip_reason": "SKIP: forecast today 1.55 in at 89%"
+ "skip_active": false,
+ "skip_reason": "No skip: AcuRite today 0.0 in (skip if > 0.1 in), forecast today 0.0 in at 1%"
 }
