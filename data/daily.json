@@ -1,6 +1,32 @@
 [
  {
   "acurite_rain_in": null,
+  "nearby_station_rain_in": 0.02,
+  "kpie_in": 0.0,
+  "kclw_in": null,
+  "ktpa_in": 0.0,
+  "pump_ran": true,
+  "pump_minutes": 60,
+  "skipped": null,
+  "skip_reason": null,
+  "notes": "",
+  "date": "2026-12-22"
+ },
+ {
+  "acurite_rain_in": null,
+  "nearby_station_rain_in": 0.05,
+  "kpie_in": 0.02,
+  "kclw_in": null,
+  "ktpa_in": 0.02,
+  "pump_ran": null,
+  "pump_minutes": null,
+  "skipped": null,
+  "skip_reason": null,
+  "notes": "",
+  "date": "2026-12-21"
+ },
+ {
+  "acurite_rain_in": null,
   "nearby_station_rain_in": 0.0,
   "kpie_in": 0.0,
   "kclw_in": null,
