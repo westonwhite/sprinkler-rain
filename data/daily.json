@@ -1,6 +1,19 @@
 [
  {
   "acurite_rain_in": null,
+  "nearby_station_rain_in": 0.12,
+  "kpie_in": 0.0,
+  "kclw_in": null,
+  "ktpa_in": 0.0,
+  "pump_ran": true,
+  "pump_minutes": 56,
+  "skipped": null,
+  "skip_reason": null,
+  "notes": "",
+  "date": "2026-12-23"
+ },
+ {
+  "acurite_rain_in": null,
   "nearby_station_rain_in": 0.02,
   "kpie_in": 0.0,
   "kclw_in": null,
