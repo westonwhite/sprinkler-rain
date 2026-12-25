@@ -1,5 +1,18 @@
 [
  {
+  "acurite_rain_in": 0.38,
+  "nearby_station_rain_in": 0.56,
+  "kpie_in": 0.72,
+  "kclw_in": 0.36,
+  "ktpa_in": 0.73,
+  "pump_ran": true,
+  "pump_minutes": 60,
+  "skipped": true,
+  "skip_reason": "AcuRite 0.38 in, over the 0.10 in limit",
+  "notes": "",
+  "date": "2026-12-24"
+ },
+ {
   "acurite_rain_in": null,
   "nearby_station_rain_in": 0.12,
   "kpie_in": 0.0,

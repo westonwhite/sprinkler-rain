@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-23T21:00:04-05:00",
+ "updated_at": "2026-12-24T21:23:31-05:00",
  "acurite_rain_today_in": 0.0,
  "temp_f": null,
  "humidity_pct": null,
  "wind_mph": null,
  "pressure_inhg": null,
  "skip_active": true,
- "skip_reason": "SKIP: nearby PWS rain today 0.12 in > 0.1 in, skip until tomorrow"
+ "skip_reason": "SKIP: nearby PWS rain today 0.56 in > 0.1 in, skip until tomorrow"
 }
