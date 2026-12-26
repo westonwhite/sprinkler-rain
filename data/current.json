@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-24T21:23:31-05:00",
- "acurite_rain_today_in": 0.0,
- "temp_f": null,
- "humidity_pct": null,
- "wind_mph": null,
- "pressure_inhg": null,
- "skip_active": true,
- "skip_reason": "SKIP: nearby PWS rain today 0.56 in > 0.1 in, skip until tomorrow"
+ "updated_at": "2026-12-25T21:00:25-05:00",
+ "acurite_rain_today_in": 0.01,
+ "temp_f": 49.0,
+ "humidity_pct": 46.0,
+ "wind_mph": 0.0,
+ "pressure_inhg": 30.49,
+ "skip_active": false,
+ "skip_reason": "No skip: nearby PWS rain today 0.0 in (skip if > 0.1 in), forecast today 0.0 in at 22% [source: Salt Lake (~0.9 mi, by Salt Lake); readings: Salt Lake =0.0, Fire Dept =0.0; house AcuRite unavailable, not use"
 }
